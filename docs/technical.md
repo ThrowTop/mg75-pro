@@ -93,8 +93,8 @@ for a new image. This comes from the disassembly and emulation. I have not pulle
 
 Builds go through an offline check that compares every changed byte with a list of allowed patches, runs the image
 through the real bootloader code in an emulator, and confirms that update mode can still be entered. The custom
-features have their own emulator tests. The full feature suite last ran on V1.1.11. V1.1.12 changes only the
-settings-erase fix and passed the offline check.
+features have their own emulator tests. The published V1.1.12 image passed the offline check and tests 1–47 and 49–52.
+Test 48, a slow simulation of Intent Trigger with sensor noise, last ran on V1.1.10.
 
 ## USB protocol
 
