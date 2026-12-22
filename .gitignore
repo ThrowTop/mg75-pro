@@ -1,0 +1,7 @@
+build/
+research/
+*.log
+*.png
+*.user
+.vs/
+!docs/screenshot.png
