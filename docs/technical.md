@@ -89,12 +89,27 @@ for a new image. This comes from the disassembly and emulation. I have not pulle
 - Entering update mode no longer erases profiles and calibration. Stock does that on every flash, which is why the
   first flash from stock still loses them.
 
-**Checks before flashing**
+## Checks before flashing
 
-Builds go through an offline check that compares every changed byte with a list of allowed patches, runs the image
-through the real bootloader code in an emulator, and confirms that update mode can still be entered. The custom
-features have their own emulator tests. The published V1.1.12 image passed the offline check and tests 1–47 and 49–52.
-Test 48, a slow simulation of Intent Trigger with sensor noise, last ran on V1.1.10.
+[`verify_fw.py`](../firmware/tools/verify_fw.py) never touches the keyboard. It runs parts of the image in Unicorn, an
+ARM CPU emulator, and stops at the first problem.
+
+| Gate | Checks |
+| --- | --- |
+| 1 | Size, header, CRC32, and the CRC-16 the updater should print |
+| 2 | The real bootloader accepts and starts the image, and rejects it with one bit flipped |
+| 3 | Every changed byte is in an allowed patch site. None are in the startup or USB code |
+| 4 | The custom code has no floating-point, breakpoint or wait instructions |
+| 5 | The firmware answers a version request, and update mode can be entered without erasing settings |
+| 6 | The key scan and report code survives empty, garbage and extreme settings without hanging |
+
+Gate 2 needs a bootloader dump. Mine is not published, because it is IROK's code and holds data from my keyboard. The
+gate is skipped without it, and gate 1 checks the same header fields and CRC32.
+
+If you add a patch site, add it to `build_patch.py` and to the allowed list in `verify_fw.py`. Never patch the startup
+code, the USB code or command `0x0A`, which enters update mode. If those break, you cannot flash again over USB.
+
+The released V1.1.12 image passes all six gates, plus 51 emulator tests of the features themselves.
 
 ## USB protocol
 

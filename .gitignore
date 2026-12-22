@@ -5,3 +5,9 @@ research/
 *.user
 .vs/
 !docs/screenshot.png
+firmware/stock/
+firmware/bootloader/
+firmware/updater/
+firmware/.venv/
+!assets/icon.png
+__pycache__/
